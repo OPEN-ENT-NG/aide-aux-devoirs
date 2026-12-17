@@ -14,8 +14,8 @@ Spécifique Région Hauts-de-France (ex Picardie).
 ### Widget part
 
 The widget design and logic is coded in the following files :
-- src/main/resources/public/js/maxicours-widget.js
-- src/main/resources/public/js/maxicours-widget.html
+- src/main/resources/public/widgets/maxicours-widget/maxicours-widget.js
+- src/main/resources/public/widgets/maxicours-widget/maxicours-widget.html
 
 ### Backend part
 
@@ -25,17 +25,18 @@ This logic is implemented in the java part of the application.
 
 ## Configuration
 
-####Vertx conf *(/deployment/conf.json.template)*
+#### Vertx conf *(deployment/maxicours/conf.json.template)*
 
 ```json
 {
-  "name": "org.entcore~maxicours~0.1-SNAPSHOT",
+  "name": "org.entcore~maxicours~${maxicoursVersion}",
   "config": {
     "main" : "org.entcore.maxicours.Maxicours",
     "port" : 8040,
     "app-name" : "Maxicours",
     "app-address" : "/maxicours",
     "app-icon" : "Maxicours-large",
+    "app-type" : "WIDGET",
     "host": "${host}",
     "ssl" : $ssl,
     "auto-redeploy": false,
@@ -53,18 +54,9 @@ Two custom fields :
 - `webserviceEndpoint`: Maxicours SOAP webservice URL
 - `connectorEndpoint`: URL used to connect to Maxicours
 
-####Ent-core conf
+#### Widget
 
-Add the widget declaration:
-
-```json
-{
-    "name": "maxicours",
-    "path": "/maxicours/public/template/maxicours-widget.html",
-    "js": "/maxicours/public/js/maxicours-widget.js",
-    "i18n": "/maxicours/i18n"
-}
-```
+The widget no longer needs to be declared in the ent-core widget list: at startup the module registers every folder of `public/widgets/` automatically (`StartupUtils.loadWidgets` in web-utils), here `maxicours-widget`.
 
 Add to the springboard conf. file(s) the two fields :
 
